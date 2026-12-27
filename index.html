@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muhammad Saleem — AI &amp; Computer Vision Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <!-- Hero / Header Section -->
+        <header class="hero" id="profile-section">
+            <!-- Populated dynamically from data.json -->
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs" role="tablist" aria-label="Portfolio sections">
+            <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="research" data-tab="research">
+                Research
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="projects" data-tab="projects">
+                Projects
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="teaching" data-tab="teaching">
+                Teaching
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="achievements"
+                data-tab="achievements">
+                Achievements
+            </button>
+        </nav>
+
+        <!-- Main Tab Panels -->
+        <main>
+            <section id="research" class="tab-panel active" role="tabpanel"></section>
+            <section id="projects" class="tab-panel" role="tabpanel" hidden></section>
+            <section id="teaching" class="tab-panel" role="tabpanel" hidden></section>
+            <section id="achievements" class="tab-panel" role="tabpanel" hidden></section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Muhammad Saleem</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

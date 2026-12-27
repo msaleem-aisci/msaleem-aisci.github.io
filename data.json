@@ -1,0 +1,135 @@
+{
+  "profile": {
+    "name": "Muhammad Saleem",
+    "photo": "https://raw.githubusercontent.com/msaleem-aisci/msaleem-aisci.github.io/refs/heads/main/Muhammad_Saleem.jpg",
+    "subtitle": "Research Fellow · Deep Learning & Computer Vision",
+    "summary": "I am a Research Fellow focusing on 3D volumetric segmentation in electron microscopy, self-supervised learning for real-world domain generalization, and multimodal medical AI. Currently, I collaborate with researchers at MRC LMB (Cambridge) and Universiti Malaysia Perlis to build lightweight, reliable architectures for complex and imbalanced datasets.",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/msaleem-aisci"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/"
+      },
+      {
+        "label": "Email",
+        "url": "mailto:msaleem.research@gmail.com"
+      },
+      {
+        "label": "CV (PDF)",
+        "url": "https://github.com/msaleem-aisci/msaleem-aisci.github.io/blob/main/Muhammad_Saleem_CV.pdf"
+      }
+    ]
+  },
+  "research": [
+    {
+      "title": "OrganelleNet: 3D Multi-Organelle Segmentation in Volume EM",
+      "meta": "Fatima Institute for Global AI Research · 22 FIB-SEM Datasets (CellMap Challenge)",
+      "badge": "NewInML 2026 @ NeurIPS (Accepted)",
+      "problem": "Severe class imbalance, sparse annotations (unannotated voxels masked via ignore_index = -1), curved structures, visual ambiguity, and 1–2 voxel thin membranes across 29 atomic organelle classes.",
+      "what_i_did": "Built a modular 3D segmentation pipeline using a Dual-FOV 3D U-Net (64³ local high-res branch + 128³→64³ context branch with auxiliary head, aux_weight = 0.3). Engineered HybridDualFOVDataset combining 50% class-balanced anchor sampling (±16 voxel jitter) with 50% random foreground sampling and adaptive class reweighting: weight_c = (1 - Dice_c)^gamma + eps. Evaluated leak-free crop-level splits with a 64³ 3D sliding window.",
+      "results": "Exp 1 Baseline (Ep 80, Masked Dice-CE, Cosine 3e-5→5e-6): Test Mean Dice 0.4568, Mean IoU 0.3312 (matching the 0.45 best Dice reported in MISO). Identified 4 core error bottlenecks (voxel count alone is not the driver: perox_lum 2.4M voxels = 0.855 Dice vs. endo_lum 41.8M = 0.161 Dice). Exp 2 (In Progress): Fresh training with BoundaryWeightedCE_Tversky (boundary_weight=2.5, Tversky alpha=0.55, beta=0.45) and CosineAnnealingLR (1e-4→1e-6)."
+    },
+    {
+      "title": "PhytoNet++: Real-Farm Sugarcane Disease Benchmarking",
+      "meta": "Independent Research Collaboration with Universiti Malaysia Perlis · Jun. 2026 – Present",
+      "badge": "",
+      "problem": "Pretrained deep learning models achieve high accuracy on clean lab datasets but suffer severe performance drops under real-world farm lighting, backgrounds, and device variations.",
+      "what_i_did": "Collaborating with Dr. Hoi Leong Lee (UniMAP), constructed a 50,000-image sugarcane leaf dataset (25,000 labeled, 25,000 unlabeled). Built a modular PyTorch pipeline separating logic from state, supporting Swin Transformers, ResNet, VGGNet, custom loss functions (Cross Entropy, Focal Loss), Grad-CAM/Swin-CAM interpretability, and the custom multi-branch CanNet / PhytoNet++ architecture with self-supervised pretraining.",
+      "results": "Benchmarking five pretrained deep learning models revealed a 28% generalization gap between standard lab splits and real-farm field images."
+    },
+    {
+      "title": "PhytoNet: Plant Disease Classification",
+      "meta": "Final Year Project, University of Okara · 2024 – 2025",
+      "badge": "",
+      "problem": "Standard single-branch CNNs can miss fine-grained spatial features needed to distinguish between multiple crop diseases simultaneously.",
+      "what_i_did": "Engineered a 3-parallel-branched CNN architecture to extract multi-scale spatial features from leaf images and implemented Explainable AI (XAI) heatmaps to visualize the model's diagnostic focus.",
+      "results": "Achieved 92% classification accuracy across 13 diseases on the PlantVillage test dataset."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Low-SNR Signal Detection: LSTM, TCN & Attention Comparison",
+      "meta": "Reproduction & Extension of Lacy et al. (2024) · PyTorch / CUDA",
+      "problem": "Detecting weak signals directly from raw, noisy 1-second sensor time-series data (+1.96 dB down to -32.02 dB) without traditional filtering or preprocessing.",
+      "what_i_did": "Generated 180,000 synthetic 100-point sequences across 9 noise levels. Reproduced the LSTM(128) architecture in PyTorch with orthogonal recurrent initialization and positive forget-gate bias (2.0). Benchmarked a causal TCN (29,890 params) and TCN + Temporal Attention (30,979 params) against the theoretical Matched Filter (MF) ceiling.",
+      "results": "Matched Table 1 within ±1.00% down to -28.92 dB and reached 57.43% at -32.02 dB (vs. 50.15% in the paper), proving the paper's drop was an optimization limit. TCN/TCN+Attn matched LSTM accuracy with ~2.5× fewer parameters; adding attention consistently raised AUROC between sigma_N=1.0 and 7.0 (largest gain: 0.6279 → 0.6459)."
+    },
+    {
+      "title": "GemmaSight: Multimodal Retrieval-Augmented Pathology Assistant",
+      "meta": "MedGemma Impact Challenge · Feb. 2026",
+      "problem": "Standard PCR/NGS genomic testing for colorectal cancer Microsatellite Instability (MSI-High vs. MSS) creates a 2–4 week delay before targeted immunotherapy can begin.",
+      "what_i_did": "Built a 5-stage pipeline on 224×224 H&E tissue patches: dual frozen encoders (Google Path Foundation + MedSigLIP bfloat16), MLP classifier (512→256→128), FAISS IndexFlatL2 retrieval for top-3 morphological case matches, 40×40 sliding-window occlusion saliency heatmaps, and grounded report generation with MedGemma 4B-IT.",
+      "results": "Attained 97% diagnostic accuracy and 99.97% AUROC, generating evidence-backed clinical pathology reports in under two minutes."
+    },
+    {
+      "title": "Hypo-TCN: Early Hypotension Prediction in the ICU",
+      "meta": "LIVE AI Ivy Plus Hackathon · PhysioNet 2019 Dataset",
+      "problem": "Predicting critical hypotensive events (MAP < 65 mmHg) 3, 6, and 12 hours early in ICU patients under extreme class imbalance and irregular EHR sampling.",
+      "what_i_did": "Processed 22 input features using Missingness Masks, patient-level forward-filling, and 12-hour sliding windows. Architected a Residual Causal TCN (zero future leakage) with Multi-Head Self-Attention trained on Weighted Focal Loss using strict Patient-Level Group Shuffle Splits.",
+      "results": "Achieved a peak AUROC of 0.896 across the 3-hour, 6-hour, and 12-hour forecasting horizons."
+    },
+    {
+      "title": "First-Principles Transformer: Manual Backpropagation",
+      "meta": "PyTorch Autograd · Synthetic English-to-Urdu Translation",
+      "problem": "High-level abstractions (torch.nn.Transformer, torch.optim) obscure gradient flow, causal mask interactions, and LayerNorm scaling behavior.",
+      "what_i_did": "Implemented the full 6-layer Encoder-Decoder Vaswani et al. (2017) architecture from scratch using raw tensor operations and torch.autograd: sinusoidal positional encoding, Q/K/V Multi-Head Attention, custom autoregressive torch.tril masking, Cross-Attention bridge, custom NLL sequence loss, and manual SGD backward routing.",
+      "results": "Verified exact mathematical gradient flow and autoregressive decoding (stopping on <EOS>) on a synthetic English-to-Urdu sequence-to-sequence translation task."
+    },
+    {
+      "title": "Time-Series Sales Forecasting API",
+      "meta": "Elevate Business Solution (AI Engineer) · Dec. 2024 – Dec. 2025",
+      "problem": "Accurate monthly sales forecasting requires capturing long-term temporal dependencies beyond traditional tabular regression baselines.",
+      "what_i_did": "Built an initial XGBoost baseline, upgraded the pipeline to an LSTM with attention mechanisms, and collaborated with backend developers to deploy the model into real-time prediction APIs.",
+      "results": "Improved prediction R² from 86% (XGBoost baseline) to 91% (LSTM with attention)."
+    }
+  ],
+  "teaching": [
+    {
+      "role": "Stanford University (Code in Place) — Section Leader",
+      "meta": "USA (Remote) · Apr. 2026 – Jun. 2026",
+      "points": [
+        "Mentored international students from the USA, Malaysia, Brazil, and beyond in Python through Stanford's CS106A.",
+        "Conducted a 6-week course with weekly 1-hour sessions focused on programming fundamentals and problem-solving.",
+        "Provided 1:1 mentoring sessions to strengthen students' Python and algorithmic thinking."
+      ]
+    },
+    {
+      "role": "iCodeGuru — Moderator & Trainer",
+      "meta": "Silicon Valley, USA (Remote) · Aug. 2025 – Present",
+      "points": [
+        "Led a 6-week Deep Learning course guiding 60+ students through core neural network concepts.",
+        "Conducted a hands-on PyTorch workshop for 35+ learners focusing on practical model building.",
+        "Delivered a workshop guiding prospective applicants through the Fatima Fellowship application process."
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Stanford Code in Place 2026",
+      "detail": "Selected as a Section Leader (~12% acceptance rate)."
+    },
+    {
+      "title": "Fatima Institute for Global AI Research",
+      "detail": "Awarded a 9-month Research Fellowship."
+    },
+    {
+      "title": "Harvard CS50 Puzzle Day 2026",
+      "detail": "Winner, solving all 10 logic problems as team lead."
+    },
+    {
+      "title": "Meta Hacker Cup 2025",
+      "detail": "Qualified for Round 2 (top 11% globally)."
+    },
+    {
+      "title": "M(IT)² Spring Coding Challenge",
+      "detail": "Advanced to Round 2, ranking 329th of 804 globally."
+    },
+    {
+      "title": "IELTS Academic",
+      "detail": "Achieved an overall band score of 6.5 (CEFR Level B2 proficiency)."
+    }
+  ]
+}

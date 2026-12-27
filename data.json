@@ -2,8 +2,8 @@
   "profile": {
     "name": "Muhammad Saleem",
     "photo": "https://raw.githubusercontent.com/msaleem-aisci/msaleem-aisci.github.io/refs/heads/main/Muhammad_Saleem.jpg",
-    "subtitle": "Research Fellow · Deep Learning & Computer Vision",
-    "summary": "I am a Research Fellow focusing on 3D volumetric segmentation in electron microscopy, self-supervised learning for real-world domain generalization, and multimodal medical AI. Currently, I collaborate with researchers at MRC LMB (Cambridge) and Universiti Malaysia Perlis to build lightweight, reliable architectures for complex and imbalanced datasets.",
+    "subtitle": "Research Fellow · PhD Aspirant",
+    "summary": "I am a Research Fellow at Fatima Institute for Global AI Research and working on 3D volumetric segmentation in electron microscopy (CellMap) under the supervision of <a href=\"https://uk.linkedin.com/in/samia-mohinta\" target=\"_blank\" rel=\"noopener noreferrer\">Dr. Samia Mohinta</a>, a senior datascientist at MRC LMB (Cambridge).",
     "links": [
       {
         "label": "GitHub",

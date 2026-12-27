@@ -2,7 +2,7 @@
   "profile": {
     "name": "Muhammad Saleem",
     "photo": "https://raw.githubusercontent.com/msaleem-aisci/msaleem-aisci.github.io/refs/heads/main/Muhammad_Saleem.jpg",
-    "subtitle": "Research Fellow · PhD Aspirant",
+    "subtitle": "Research Fellow · PhD. Aspirant",
     "summary": "I am a Research Fellow at Fatima Institute for Global AI Research and working on 3D volumetric segmentation in electron microscopy (CellMap) under the supervision of <a href=\"https://uk.linkedin.com/in/samia-mohinta\" target=\"_blank\" rel=\"noopener noreferrer\">Dr. Samia Mohinta</a>, a senior datascientist at MRC LMB (Cambridge).",
     "links": [
       {
@@ -11,14 +11,14 @@
       },
       {
         "label": "LinkedIn",
-        "url": "https://www.linkedin.com/"
+        "url": "https://www.linkedin.com/in/msaleem-aisci/"
       },
       {
         "label": "Email",
         "url": "mailto:msaleem.research@gmail.com"
       },
       {
-        "label": "CV (PDF)",
+        "label": "View CV",
         "url": "https://github.com/msaleem-aisci/msaleem-aisci.github.io/blob/main/Muhammad_Saleem_CV.pdf"
       }
     ]
@@ -26,7 +26,7 @@
   "research": [
     {
       "title": "OrganelleNet: 3D Multi-Organelle Segmentation in Volume EM",
-      "meta": "Fatima Institute for Global AI Research · 22 FIB-SEM Datasets (CellMap Challenge)",
+      "meta": "Fatima Institute for Global AI Research · Collaborator: <a href=\"https://uk.linkedin.com/in/samia-mohinta\" target=\"_blank\" rel=\"noopener noreferrer\">Dr. Samia Mohinta (MRC LMB, Cambridge)</a> · 22 FIB-SEM Datasets",
       "badge": "NewInML 2026 @ NeurIPS (Accepted)",
       "problem": "Severe class imbalance, sparse annotations (unannotated voxels masked via ignore_index = -1), curved structures, visual ambiguity, and 1–2 voxel thin membranes across 29 atomic organelle classes.",
       "what_i_did": "Built a modular 3D segmentation pipeline using a Dual-FOV 3D U-Net (64³ local high-res branch + 128³→64³ context branch with auxiliary head, aux_weight = 0.3). Engineered HybridDualFOVDataset combining 50% class-balanced anchor sampling (±16 voxel jitter) with 50% random foreground sampling and adaptive class reweighting: weight_c = (1 - Dice_c)^gamma + eps. Evaluated leak-free crop-level splits with a 64³ 3D sliding window.",
@@ -34,7 +34,7 @@
     },
     {
       "title": "PhytoNet++: Real-Farm Sugarcane Disease Benchmarking",
-      "meta": "Independent Research Collaboration with Universiti Malaysia Perlis · Jun. 2026 – Present",
+      "meta": "Independent Research Collaboration with <a href=\"https://scholar.google.com/citations?user=AbGBsqIAAAAJ&hl=en" target=\"_blank\" rel=\"noopener noreferrer\">Dr. Lee Hoi Leong</a> (MRC LMB, Cambridge) · Jun. 2026 – Present",
       "badge": "",
       "problem": "Pretrained deep learning models achieve high accuracy on clean lab datasets but suffer severe performance drops under real-world farm lighting, backgrounds, and device variations.",
       "what_i_did": "Collaborating with Dr. Hoi Leong Lee (UniMAP), constructed a 50,000-image sugarcane leaf dataset (25,000 labeled, 25,000 unlabeled). Built a modular PyTorch pipeline separating logic from state, supporting Swin Transformers, ResNet, VGGNet, custom loss functions (Cross Entropy, Focal Loss), Grad-CAM/Swin-CAM interpretability, and the custom multi-branch CanNet / PhytoNet++ architecture with self-supervised pretraining.",

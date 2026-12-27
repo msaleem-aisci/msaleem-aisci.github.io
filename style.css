@@ -257,8 +257,8 @@ body {
 }
 
 .profile-img {
-  width: clamp(104px, 16vw, 156px);
-  height: clamp(104px, 16vw, 156px);
+  width: clamp(120px, 16vw, 156px);
+  height: clamp(120px, 16vw, 156px);
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--border);
